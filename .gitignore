@@ -18,6 +18,7 @@ build/
 # IDE and editor files
 .idea/
 .vscode/
+.claude/
 *.swp
 *.swo
 .DS_Store
@@ -32,3 +33,6 @@ coverage/
 # Temporary files
 tmp/
 temp/
+
+# Package manager lockfiles
+pnpm-lock.yaml
