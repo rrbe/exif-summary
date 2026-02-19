@@ -1,0 +1,47 @@
+# CLAUDE.md
+
+## Project Overview
+
+exif-summary — CLI 工具，递归扫描目录中的 JPEG 图片，统计并输出 EXIF 信息分布（ISO、快门、光圈、曝光补偿、相机品牌/型号）。
+
+## Tech Stack
+
+- **Runtime**: Bun
+- **Language**: TypeScript (strict mode)
+- **Package Manager**: pnpm
+- **EXIF 解析**: ts-exif-parser
+- **打包**: `bun build --compile` 生成独立二进制
+
+## Project Structure
+
+```
+src/
+├── index.ts          # CLI 入口，分批并发处理
+├── scanner.ts        # 递归目录扫描（目前仅 jpg/jpeg）
+├── exif-reader.ts    # 单文件 EXIF 读取（读取前 64KB）
+├── statistics.ts     # 统计聚合（按 tag 分组计数）
+└── formatter.ts      # 表格格式化输出（按数量降序）
+```
+
+## Common Commands
+
+```bash
+# 开发运行
+bun run src/index.ts /path/to/photos
+
+# 打包成独立二进制
+pnpm run build        # => ./exif-summary
+
+# 类型检查
+pnpm run typecheck    # tsc --noEmit
+
+# 安装依赖
+pnpm install
+```
+
+## Code Conventions
+
+- 使用 Node.js 内置模块时带 `node:` 前缀（如 `node:fs/promises`, `node:path`）
+- 用户界面文案使用中文
+- 模块职责单一：扫描、读取、统计、格式化各自独立
+- 使用 `Promise.all` 进行并发处理，分批控制并发量（默认 100）
