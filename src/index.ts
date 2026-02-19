@@ -7,7 +7,7 @@ async function main() {
   const directoryPath = process.argv[2];
 
   if (!directoryPath) {
-    console.error("请提供一个目录路径，例如: pnpm dev -- ./images");
+    console.error("请提供一个目录路径，例如: exif-summary ./images");
     process.exit(1);
   }
 
