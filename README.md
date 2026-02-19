@@ -5,15 +5,12 @@
 ## 使用
 
 ```bash
-# 安装依赖
-pnpm install
+# 开发运行
+bun run src/index.ts /path/to/photos
 
-# 直接运行
-pnpm dev -- /path/to/photos
-
-# 编译后运行
-pnpm build
-pnpm start /path/to/photos
+# 打包成独立二进制
+pnpm run build
+./exif-summary /path/to/photos
 ```
 
 ## 输出示例
