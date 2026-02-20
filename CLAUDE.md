@@ -2,7 +2,13 @@
 
 ## Project Overview
 
-exif-summary — CLI 工具，递归扫描目录中的 JPEG 图片，统计并输出 EXIF 信息分布（ISO、快门、光圈、曝光补偿、相机品牌/型号）。
+exif-summary — CLI 工具，递归扫描目录中的 JPEG 图片，统计并输出 EXIF 信息分布。
+
+### 统计项（按优先级排列）
+
+1. **曝光三要素**：ISO、光圈（f/值）、快门速度（1/Xs）
+2. **拍摄参数**：焦段（mm）、曝光补偿、拍摄时段（凌晨/上午/下午/晚上）、镜头型号
+3. **相机信息**：相机型号、相机品牌
 
 ## Tech Stack
 
@@ -19,7 +25,7 @@ src/
 ├── index.ts          # CLI 入口，分批并发处理
 ├── scanner.ts        # 递归目录扫描（目前仅 jpg/jpeg）
 ├── exif-reader.ts    # 单文件 EXIF 读取（读取前 64KB）
-├── statistics.ts     # 统计聚合（按 tag 分组计数）
+├── statistics.ts     # 统计聚合（按 tag 分组计数，支持自定义 transform 格式化）
 └── formatter.ts      # 表格格式化输出（按数量降序）
 ```
 
