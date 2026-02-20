@@ -31,6 +31,22 @@ function formatFocalLength(value: unknown): string | null {
   return `${Math.round(mm)}mm`;
 }
 
+function formatExposureCompensation(value: unknown): string | null {
+  const v = Number(value);
+  if (isNaN(v)) return null;
+  // 对齐到 1/3 档
+  const rounded = Math.round(v * 3) / 3;
+  if (rounded === 0) return "0";
+  const sign = rounded > 0 ? "+" : "-";
+  const abs = Math.abs(rounded);
+  const whole = Math.floor(abs);
+  const frac = Math.round((abs - whole) * 3); // 0, 1, 2
+  const fracStr = frac === 0 ? "" : frac === 1 ? "1/3" : "2/3";
+  if (whole === 0) return `${sign}${fracStr}`;
+  if (frac === 0) return `${sign}${whole}`;
+  return `${sign}${whole} ${fracStr}`;
+}
+
 function formatTimeOfDay(value: unknown): string | null {
   const timestamp = Number(value);
   if (isNaN(timestamp)) return null;
@@ -50,7 +66,7 @@ const DEFAULT_FIELDS: FieldConfig[] = [
   { tag: "ExposureTime", label: "快门速度分布", transform: formatExposureTime },
   // 拍摄参数
   { tag: "FocalLength", label: "焦段分布", transform: formatFocalLength },
-  { tag: "ExposureCompensation", label: "曝光补偿分布" },
+  { tag: "ExposureCompensation", label: "曝光补偿分布", transform: formatExposureCompensation },
   { tag: "DateTimeOriginal", label: "拍摄时段分布", transform: formatTimeOfDay },
   { tag: "LensModel", label: "镜头型号分布" },
   // 相机信息（次要）

@@ -17,23 +17,28 @@ exif-summary — CLI 工具，递归扫描目录中的 JPEG 图片，统计并�
 - **Package Manager**: pnpm
 - **EXIF 解析**: ts-exif-parser
 - **打包**: `bun build --compile` 生成独立二进制
+- **图表**: Chart.js 4（通过 jsdelivr CDN 加载，不增加 npm 依赖）
 
 ## Project Structure
 
 ```
 src/
-├── index.ts          # CLI 入口，分批并发处理
+├── index.ts          # CLI 入口，分批并发处理，支持 --html 参数
 ├── scanner.ts        # 递归目录扫描（目前仅 jpg/jpeg）
 ├── exif-reader.ts    # 单文件 EXIF 读取（读取前 64KB）
 ├── statistics.ts     # 统计聚合（按 tag 分组计数，支持自定义 transform 格式化）
-└── formatter.ts      # 表格格式化输出（按数量降序）
+├── formatter.ts      # 表格格式化输出（按数量降序）
+└── html-formatter.ts # HTML 图表报告生成（Chart.js CDN）
 ```
 
 ## Common Commands
 
 ```bash
-# 开发运行
+# 开发运行（终端文本输出）
 bun run src/index.ts /path/to/photos
+
+# 开发运行（生成 HTML 图表报告）
+bun run src/index.ts /path/to/photos --html  # => ./exif-summary.html
 
 # 打包成独立二进制
 pnpm run build        # => ./exif-summary

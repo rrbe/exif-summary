@@ -1,10 +1,34 @@
+import fs from "node:fs/promises";
+import path from "node:path";
 import { scanDirectory } from "./scanner";
 import { readExifData } from "./exif-reader";
 import { collectStatistics } from "./statistics";
 import { formatStatistics } from "./formatter";
+import { formatHtml } from "./html-formatter";
+
+interface CliArgs {
+  directoryPath: string;
+  html: boolean;
+}
+
+function parseArgs(argv: string[]): CliArgs {
+  const args = argv.slice(2);
+  let html = false;
+  let directoryPath = "";
+
+  for (const arg of args) {
+    if (arg === "--html") {
+      html = true;
+    } else if (!arg.startsWith("-")) {
+      directoryPath = arg;
+    }
+  }
+
+  return { directoryPath, html };
+}
 
 async function main() {
-  const directoryPath = process.argv[2];
+  const { directoryPath, html } = parseArgs(process.argv);
 
   if (!directoryPath) {
     console.error("请提供一个目录路径，例如: exif-summary ./images");
@@ -45,8 +69,20 @@ async function main() {
 
     if (successResults.length > 0) {
       const stats = collectStatistics(successResults);
-      console.log("\nEXIF 统计信息：");
-      console.log(formatStatistics(stats));
+
+      if (html) {
+        const absoluteDir = path.resolve(directoryPath);
+        const htmlContent = formatHtml(stats, {
+          totalFiles: successResults.length,
+          directoryPath: absoluteDir,
+        });
+        const outputPath = path.resolve("exif-summary.html");
+        await fs.writeFile(outputPath, htmlContent, "utf-8");
+        console.log(`\nHTML 报告已生成：file://${outputPath}`);
+      } else {
+        console.log("\nEXIF 统计信息：");
+        console.log(formatStatistics(stats));
+      }
     }
   } catch (error) {
     console.error("错误:", error);
